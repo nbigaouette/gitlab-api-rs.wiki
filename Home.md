@@ -1,5 +1,41 @@
 # API Notes
 
+## Actual
+
+```rust
+let gl = GitLab::new(&hostname, &token);
+
+// Requires passing a struct as option. The user builds the struct using the Builder Pattern.
+
+// Listing projects
+let projects = gl.projects(projects::Listing::new()).unwrap();
+// Listing all projects (admin)
+let projects = gl.projects_all(projects::all::Listing::new()).unwrap();
+// Listing specific project id
+let listing = projects::id::Listing::new(projects::id::ListingId::Id(10));
+let projects = gl.project_id(listing).unwrap();
+
+// Listing issues
+let gl = GitLab::new(&hostname, &token);
+
+let issues = gl.issues(issues::Listing::new()).unwrap();
+
+let listing = issues::Listing::new().state(issues::ListingState::Opened).clone();
+let opened_issues = gl.issues(listing).unwrap();
+
+let listing = issues::Listing::new().state(issues::ListingState::Closed).clone();
+let closed_issues = gl.issues(listing).unwrap();
+
+let listing = issues::single::Listing::new(142, 739);
+let issue = gl.issue(listing).unwrap();
+
+let listing = issues::group::Listing::new(21).state(issues::ListingState::Closed).clone();
+let group_issues = gl.group_issues(listing).unwrap();
+
+let listing = issues::project::Listing::new(142).state(issues::ListingState::Closed).clone();
+let project_issues = gl.project_issues(listing).unwrap();
+```
+
 ## Choice 1
 
 ```rust
