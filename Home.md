@@ -36,7 +36,7 @@ let listing = issues::project::Listing::new(142).state(issues::ListingState::Clo
 let project_issues = gl.project_issues(listing).unwrap();
 ```
 
-## Choice 1
+## Alternative 1
 
 ```rust
 let gl = GitLab::new(&hostname, &token);
@@ -81,7 +81,7 @@ let projects = gl.projects().search(...).list()
 let projects = gl.projects().owned().archived(...).visibility(...).order_by(...).sort(...).search(...).list()
 ```
 
-## Choice 2
+## Alternative 2
 
 ```rust
 // Builder pattern, committed with the list() method that performs the actual query.
